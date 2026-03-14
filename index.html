@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Viewer Online | Fast JSON Tree Viewer & Formatter</title>
+    <meta
+      name="description"
+      content="A free, secure, and lightning-fast online JSON parser and tree viewer. Beautify, validate, and explore complex JSON data structures instantly in your browser."
+    />
+    <meta
+      name="keywords"
+      content="json parser, json viewer, json tree viewer, beautify json, online json editor, pwa json viewer"
+    />
+    <meta
+      property="og:title"
+      content="JSON Tree Viewer - Parse & Format JSON Instantly"
+    />
+    <meta
+      property="og:description"
+      content="The cleanest way to view and navigate complex JSON data. Works offline as a PWA."
+    />
+    <link rel="canonical" href="https://parsejson.pages.dev/" />
+    <meta property="og:url" content="https://parsejson.pages.dev" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://parsejson.pages.dev/#software",
+            "name": "JSON Parser Online",
+            "url": "https://parsejson.pages.dev",
+            "description": "A secure, offline-first JSON tree viewer and formatter. Beautify, validate, and explore complex JSON data structures instantly.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Interactive Tree View",
+              "JSON Beautifier",
+              "Syntax Highlighting",
+              "Offline PWA Support",
+              "Local-only Data Processing"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to Parse and View JSON",
+            "description": "Learn how to use our online tool to visualize and format JSON data.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Input JSON",
+                "text": "Paste your raw JSON string or API response into the left-hand text editor.",
+                "url": "https://parsejson.pages.dev/#step1"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Analyze Tree",
+                "text": "Observe the right-hand panel where the JSON is automatically parsed into an expandable tree structure.",
+                "url": "https://parsejson.pages.dev/#step2"
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Beautify",
+                "text": "Click the 'Beautify' button to apply proper indentation and formatting to your raw input.",
+                "url": "https://parsejson.pages.dev/#step3"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0d1117;
+        color: #d1d5db;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+          Arial, sans-serif;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <header style="padding: 20px; text-align: center">
+        <h1>Online JSON Parser & Tree Viewer</h1>
+        <p>
+          The fastest, secure way to beautify and analyze JSON data offline.
+        </p>
+      </header>
+
+      <main>
+        <section style="padding: 20px; text-align: center">
+          <h2>What is this JSON Viewer?</h2>
+          <p>
+            This is a professional-grade <strong>JSON Parser</strong> and
+            <strong>Formatter</strong> designed for developers. It allows you to
+            transform messy JSON strings into a clean, navigable tree structure
+            instantly.
+          </p>
+        </section>
+
+        <section style="padding: 20px; text-align: center">
+          <h2>Key Features:</h2>
+          <ul>
+            <li>
+              <strong>Privacy First:</strong> Data is processed locally in your
+              browser. Nothing is uploaded to a server.
+            </li>
+            <li><strong>PWA Ready:</strong> Works offline once installed.</li>
+            <li>
+              <strong>Syntax Highlighting:</strong> Easy-to-read colors for
+              strings, numbers, and booleans.
+            </li>
+            <li>
+              <strong>Tree Navigation:</strong> Collapse and expand nodes to
+              explore deep objects.
+            </li>
+          </ul>
+        </section>
+
+        <section style="padding: 20px; text-align: center">
+          <h2>How to use:</h2>
+          <ol>
+            <li>Paste your raw JSON into the left editor.</li>
+            <li>The tree view on the right updates automatically.</li>
+            <li>Click 'Beautify' to fix indentation.</li>
+          </ol>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) => console.log("SW Registered!", reg))
+            .catch((err) => console.log("SW Registration Failed", err));
+        });
+      }
+    </script>
+  </body>
+</html>

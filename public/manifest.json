@@ -1,0 +1,28 @@
+{
+  "short_name": "JSON Viewer Online",
+  "name": "JSON Viewer Online",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "ss-desk.png",
+      "sizes": "3024x1660",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0d1117",
+  "background_color": "#0d1117"
+}
